@@ -1,176 +1,970 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ISN Workshop 2026</title>
-    <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            line-height: 1.6; 
-            margin: 0; 
-            padding: 0; 
-            color: #333; 
-            background-color: #f9f9f9;
-        }
-        header { 
-            background: #2c3e50; 
-            color: white; 
-            padding: 3rem 1rem; 
-            text-align: center; 
-        }
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 1.5rem;
-            align-items: center;
-        }
-        .logo {
-            max-height: 60px;
-            width: auto;
-            background: none;
-            padding: 0.5rem;
-            border-radius: 4px;
-        }
-        nav { 
-            display: flex; 
-            justify-content: center; 
-            gap: 1.5rem; 
-            padding: 1rem; 
-            background: #fff; 
-            border-bottom: 1px solid #ddd;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav a { 
-            text-decoration: none; 
-            color: #2c3e50; 
-            font-weight: bold; 
-        }
-        section { 
-            max-width: 800px; 
-            margin: 2rem auto; 
-            padding: 2rem; 
-            background: white; 
-            border-radius: 8px; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h2 { 
-            border-bottom: 2px solid #2c3e50; 
-            padding-bottom: 0.5rem; 
-            color: #2c3e50;
-        }
-        h3 {
-            color: #2c3e50;
-            margin-top: 1.5rem;
-        }
-        .acknowledgement {
-            font-style: italic;
-            font-size: 0.9rem;
-            color: #555;
-            text-align: center;
-        }
-        .placeholder {
-            background: #eee;
-            border: 2px dashed #aaa;
-            text-align: center;
-            color: #555;
-            border-radius: 4px;
-            margin-top: 1rem;
-        }
-        footer { 
-            text-align: center; 
-            padding: 2rem; 
-            font-size: 0.9rem; 
-            color: #666; 
-        }
-        .speaker-blurb {
-            margin-top: 0.2rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-            color: #555;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Information in Silicon &amp; Neurons Workshop, 3–4 December 2026 at Westmead."
+  >
+  <title>ISN Workshop 2026</title>
+
+  <style>
+    :root {
+      --navy: #2c3e50;
+      --navy-dark: #1d2a35;
+      --pale: #edf2f5;
+      --line: #d9e0e5;
+      --text: #303840;
+      --muted: #66737d;
+      --white: #fff;
+      --background: #f6f7f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font: 16px/1.55 Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      padding: 3rem 1rem;
+      color: var(--white);
+      text-align: center;
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+    }
+
+    .logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .logos img {
+      width: auto;
+      max-width: 230px;
+      max-height: 60px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: .8rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    .details {
+      margin: 1.5rem 0 0;
+      font-weight: bold;
+    }
+
+    .organisers {
+      max-width: 800px;
+      margin: 1.5rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgb(255 255 255 / 25%);
+      color: rgb(255 255 255 / 85%);
+      font-size: .92rem;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav a {
+      color: var(--navy);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    main {
+      width: min(100% - 2rem, 1100px);
+      margin: auto;
+    }
+
+    section {
+      margin: 2rem 0;
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgb(29 42 53 / 7%);
+    }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      padding-bottom: .6rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .acknowledgement,
+    .funding {
+      color: var(--muted);
+      font-size: .9rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Schedule */
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 2rem;
+      align-items: stretch;
+    }
+
+    .day-heading {
+      margin: 0;
+      padding: .85rem 1rem;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 6px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entry time,
+    .talk time,
+    .keynote-body time {
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .entry h4,
+    .talk h5,
+    .keynote-body h5 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .entry p,
+    .talk p,
+    .keynote-body p {
+      margin: .2rem 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .break {
+      min-height: 72px;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .break h4 {
+      color: var(--muted);
+      font-weight: normal;
+    }
+
+    .session,
+    .keynote {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--white);
+      box-shadow: none;
+    }
+
+    .session-header,
+    .keynote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: .85rem 1rem;
+      background: var(--pale);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .session-header h4,
+    .keynote-header h4 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .session-header .chair,
+    .keynote-header .chair {
+      color: var(--muted);
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+
+    .talk,
+    .keynote-body {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 1rem;
+      padding: .9rem 1rem;
+    }
+
+    .talk {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .talk:last-child {
+      border-bottom: 0;
+    }
+
+    /* Getting there */
+
+    .venue {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+      padding: 1.5rem;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 7px;
+    }
+
+    .venue h3 {
+      margin: 0 0 .4rem;
+      font-size: 1.2rem;
+    }
+
+    .venue p {
+      margin: 0;
+      color: rgb(255 255 255 / 85%);
+    }
+
+    .map-button {
+      flex: 0 0 auto;
+      padding: .7rem 1rem;
+      color: var(--navy);
+      background: var(--white);
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .map-button:hover,
+    .map-button:focus-visible {
+      background: var(--pale);
+    }
+
+    .travel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .travel article {
+      padding: 1.25rem;
+      background: var(--pale);
+      border-radius: 6px;
+    }
+
+    .travel h3 {
+      margin: 0 0 .5rem;
+      color: var(--navy);
+    }
+
+    .travel p {
+      margin: 0 0 .65rem;
+    }
+
+    .travel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Arrival note and entrance thumbnail */
+
+    .arrival {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--navy);
+      background: #f7f8f9;
+    }
+
+    .arrival-note {
+      flex: 1;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .entrance-photo {
+      flex: 0 0 180px;
+      width: 180px;
+      margin: 0;
+    }
+
+    .entrance-photo a {
+      display: block;
+      border-radius: 6px;
+    }
+
+    .entrance-photo a:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    .entrance-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      transition: opacity .15s ease;
+    }
+
+    .entrance-photo a:hover img,
+    .entrance-photo a:focus-visible img {
+      opacity: .8;
+    }
+
+    .entrance-photo figcaption {
+      margin-top: .35rem;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.3;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 2000px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    footer {
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-grid > * {
+        grid-column: 1;
+      }
+
+      .thursday-heading { order: 1; }
+      .thursday-arrival { order: 2; }
+      .thursday-keynote-1 { order: 3; }
+      .thursday-talks-1 { order: 4; }
+      .thursday-lunch { order: 5; }
+      .thursday-talks-2 { order: 6; }
+      .thursday-tea { order: 7; }
+      .thursday-keynote-2 { order: 8; }
+      .thursday-social { order: 9; }
+
+      .friday-heading { order: 10; }
+      .friday-arrival { order: 11; }
+      .friday-keynote-1 { order: 12; }
+      .friday-talks-1 { order: 13; }
+      .friday-lunch { order: 14; }
+      .friday-keynote-2 { order: 15; }
+      .friday-tea { order: 16; }
+      .friday-talks-2 { order: 17; }
+      .friday-social { order: 18; }
+    }
+
+    @media (max-width: 650px) {
+      .venue {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .travel {
+        grid-template-columns: 1fr;
+      }
+
+      .arrival {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .entrance-photo {
+        width: 160px;
+        flex-basis: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        gap: 1rem;
+      }
+
+      section {
+        padding: 1.25rem;
+      }
+
+      .entry,
+      .talk,
+      .keynote-body {
+        grid-template-columns: 1fr;
+        gap: .25rem;
+      }
+
+      .session-header,
+      .keynote-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .2rem;
+      }
+    }
+
+    @media print {
+      nav,
+      #register {
+        display: none;
+      }
+
+      body {
+        background: var(--white);
+      }
+
+      main {
+        width: 100%;
+      }
+
+      section {
+        box-shadow: none;
+      }
+
+      .entry,
+      .session,
+      .keynote,
+      .venue,
+      .travel article,
+      .arrival,
+      .entrance-photo {
+        break-inside: avoid;
+      }
+
+      .map-button {
+        border: 1px solid var(--line);
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo-container">
-            <img src="wsu-logo.png" alt="Western Sydney University MARCS Institute Logo" class="logo">
-            <img src="mq-logo.jpg" alt="Macquarie University Logo" class="logo">
-        </div>
-        <h1>ISN Workshop</h1>
-        <p>3 & 4 December 2026 | WIQ / MARCS / Westmead</p>
-    </header>
+  <header>
+    <div class="logos">
+      <img
+        src="wsu-logo.png"
+        alt="Western Sydney University MARCS Institute logo"
+      >
+      <img
+        src="mq-logo.jpg"
+        alt="Macquarie University logo"
+      >
+    </div>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#getting-there">Getting There</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#register">Register</a>
-    </nav>
+    <h1>ISN Workshop</h1>
+
+    <p class="subtitle">
+      Information in Silicon &amp; Neurons
+    </p>
+
+    <p class="details">
+      3 &amp; 4 December 2026 · WIQ / MARCS / Westmead
+    </p>
+
+    <p class="organisers">
+      <strong>Organisers:</strong>
+      Tijl Grootswagers (WSU) ·
+      Paul Kirkland (WSU) ·
+      Andrew Barron (MQ)
+    </p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#schedule">Schedule</a>
+    <a href="#getting-there">Getting there</a>
+    <a href="#register">Register</a>
+  </nav>
+
+  <main>
 
     <section class="acknowledgement">
-        <p>We acknowledge the traditional custodians of the land on which we gather, the Dharug Nation, whose cultures and customs have nurtured and continue to nurture this land. We respect Elders, past, present, and emerging.</p>
-    </section>
-
-    <section id="about">
-        <h2>About</h2>
-        <p>Welcome to the 2026 Information in Silicon & Neurons (ISN) Workshop. We look forward to hosting you at the Westmead Innovation Quarter (WIQ) / MARCS Institute in Westmead on 3 & 4 December 2026.</p>
-        
-        <h3>Confirmed Speakers</h3>
-        <ul>
-            <li>
-                <strong>Marta Garrido</strong>
-                <p class="speaker-blurb">Professor Garrido maps how the brain learns, predicts environments and makes decisions by studying underlying neural mechanisms.</p>
-            </li>
-            <li>
-                <strong>Jianfeng Feng</strong>
-                <p class="speaker-blurb">Professor Feng applies principles of biological intelligence to develop advanced models in brain-inspired computing and artificial systems.</p>
-            </li>
-            <li>
-                <strong>Michael Breakspear</strong>
-                <p class="speaker-blurb">Professor Breakspear models the dynamic activity of neural networks to understand their influence on typical cognition and psychiatric disorders.</p>
-            </li>
-        </ul>
-
-        <h3>Organisers</h3>
-        <ul>
-            <li>Tijl Grootswagers (WSU)</li>
-            <li>Paul Kirkland (WSU)</li>
-            <li>Andrew Barron (MQ)</li>
-        </ul>
-    </section>
-
-    <section id="getting-there">
-        <h2>Getting There</h2>
-        <p>Sydney's train system is the most efficient way to travel. Simply tap on and off with your credit card or Opal card. Take the train to Westmead Station. The WIQ and MARCS facilities are a short walk from the station.</p>
+      We acknowledge the traditional custodians of the land on which we gather,
+      the Dharug Nation, whose cultures and customs have nurtured and continue
+      to nurture this land. We respect Elders past, present and emerging.
     </section>
 
     <section id="schedule">
-        <h2>Schedule</h2>
-        <p><strong>Day 1 (Thursday 3 December 2026):</strong> Programme details to be confirmed.</p>
-        <p><strong>Day 2 (Friday 4 December 2026):</strong> Programme details to be confirmed.</p>
+      <h2>Schedule</h2>
+
+      <div class="schedule-grid">
+
+        <h3 class="day-heading thursday-heading">
+          Thursday 3 December
+        </h3>
+
+        <h3 class="day-heading friday-heading">
+          Friday 4 December
+        </h3>
+
+        <div class="thursday-arrival">
+          <div class="entry break">
+            <time datetime="2026-12-03T09:00">9:00–9:45</time>
+            <div>
+              <h4>Registration and coffee</h4>
+              <p>Level 4 lobby</p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <time datetime="2026-12-03T09:45">9:45–10:00</time>
+            <div>
+              <h4>Welcome and information</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="friday-arrival">
+          <div class="entry break">
+            <time datetime="2026-12-04T09:00">9:00–9:45</time>
+            <div>
+              <h4>Registration and coffee</h4>
+              <p>Level 4 lobby</p>
+            </div>
+          </div>
+
+          <div class="entry">
+            <time datetime="2026-12-04T09:45">9:45–10:00</time>
+            <div>
+              <h4>Welcome and information</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="keynote thursday-keynote-1">
+          <div class="keynote-header">
+            <h4>Keynote</h4>
+            <span class="chair">Chair: Genevieve Quek</span>
+          </div>
+
+          <div class="keynote-body">
+            <time datetime="2026-12-03T10:00">10:00–11:00</time>
+
+            <div>
+              <h5>Marta Garrido</h5>
+              <p>
+                Towards a mechanistic understanding of the emergence of
+                positive psychotic symptoms
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="keynote friday-keynote-1">
+          <div class="keynote-header">
+            <h4>Keynote</h4>
+            <span class="chair">Chair: Tijl Grootswagers</span>
+          </div>
+
+          <div class="keynote-body">
+            <time datetime="2026-12-04T10:00">10:00–11:00</time>
+
+            <div>
+              <h5>Michael Breakspear</h5>
+              <p>Latent world models in brains and machines</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="session thursday-talks-1">
+          <div class="session-header">
+            <h4>Morning Talks</h4>
+            <span class="chair">Chair: Gabriele Cechetti</span>
+          </div>
+
+          <article class="talk">
+            <time datetime="2026-12-03T11:00">11:00–11:20</time>
+            <div>
+              <h5>Patrick McGivern</h5>
+              <p>Information before and beyond neurons</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-03T11:20">11:20–11:40</time>
+            <div>
+              <h5>Chris Reid</h5>
+              <p>
+                Information use in swarms and collective biological systems
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-03T11:40">11:40–12:00</time>
+            <div>
+              <h5>Karin Nordstrom</h5>
+              <p>Collision avoidance with a small brain</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="session friday-talks-1">
+          <div class="session-header">
+            <h4>Morning Talks</h4>
+            <span class="chair">Chair: Tim Cottier</span>
+          </div>
+
+          <article class="talk">
+            <time datetime="2026-12-04T11:00">11:00–11:20</time>
+            <div>
+              <h5>Yang Song</h5>
+              <p>AI Trustworthiness for reasoning</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-04T11:20">11:20–11:40</time>
+            <div>
+              <h5>Vishnu Mohan</h5>
+              <p>
+                Two ways to say less: sharpening and dampening as efficient
+                codes
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-04T11:40">11:40–12:00</time>
+            <div>
+              <h5>Nimrod Kruger</h5>
+              <p>
+                Computational Neuromorphic Imaging: considering event-based
+                vision within an inverse problem framework
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="entry break thursday-lunch">
+          <time datetime="2026-12-03T12:00">12:00–13:30</time>
+          <div>
+            <h4>Lunch and posters</h4>
+          </div>
+        </div>
+
+        <div class="entry break friday-lunch">
+          <time datetime="2026-12-04T12:00">12:00–13:30</time>
+          <div>
+            <h4>Lunch and posters</h4>
+          </div>
+        </div>
+
+        <section class="session thursday-talks-2">
+          <div class="session-header">
+            <h4>Afternoon Talks</h4>
+            <span class="chair">Chair: Denise Moerel</span>
+          </div>
+
+          <article class="talk">
+            <time datetime="2026-12-03T13:30">13:30–14:00</time>
+            <div>
+              <h5>Ben Gaskin</h5>
+              <p>
+                Neurons as cellular learners: from basal cognition to
+                collective dynamics
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-03T14:00">14:00–14:30</time>
+            <div>
+              <h5>Cameron Turner</h5>
+              <p>The evolution of sensors and decision thresholds</p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-03T14:30">14:30–14:50</time>
+            <div>
+              <h5>Gabriele Cechetti</h5>
+              <p>
+                The timecourse of representational alignment between symbolic
+                deep neural networks and EEG responses to musical structure
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="keynote friday-keynote-2">
+          <div class="keynote-header">
+            <h4>Keynote</h4>
+            <span class="chair">Chair: Andrew Barron</span>
+          </div>
+
+          <div class="keynote-body">
+            <time datetime="2026-12-04T13:30">13:30–14:30</time>
+
+            <div>
+              <h5>Jianfeng Feng</h5>
+              <p>
+                From multiscale data to brain functions and digital twin brain
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="entry break thursday-tea">
+          <time datetime="2026-12-03T15:00">15:00–15:30</time>
+          <div>
+            <h4>Afternoon tea</h4>
+          </div>
+        </div>
+
+        <div class="entry break friday-tea">
+          <time datetime="2026-12-04T14:30">14:30–15:00</time>
+          <div>
+            <h4>Afternoon tea</h4>
+          </div>
+        </div>
+
+        <div class="keynote thursday-keynote-2">
+          <div class="keynote-header">
+            <h4>Keynote</h4>
+            <span class="chair">Chair: Andrew Barron</span>
+          </div>
+
+          <div class="keynote-body">
+            <time datetime="2026-12-03T15:30">15:30–16:30</time>
+
+            <div>
+              <h5>Xiao Xiao</h5>
+              <p>
+                Can We Decode What We Feel? From Affective Signals to the
+                Neural Representation of Emotion
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <section class="session friday-talks-2">
+          <div class="session-header">
+            <h4>Afternoon Talks</h4>
+            <span class="chair">Chair: Paul Kirkland</span>
+          </div>
+
+          <article class="talk">
+            <time datetime="2026-12-04T15:00">15:00–15:30</time>
+            <div>
+              <h5>Scarlett Howard</h5>
+              <p>
+                Exploring the broad applications of intelligence in insect
+                minds
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-04T15:30">15:30–16:00</time>
+            <div>
+              <h5>Reuben Rideaux</h5>
+              <p>
+                What artificial brains can tell us about real ones: from tuning
+                biases to neural disorders
+              </p>
+            </div>
+          </article>
+
+          <article class="talk">
+            <time datetime="2026-12-04T16:00">16:00–16:30</time>
+            <div>
+              <h5>Adam Hines</h5>
+              <p>Event-based sensing for robotic vision</p>
+            </div>
+          </article>
+        </section>
+
+        <div class="entry break thursday-social">
+          <time datetime="2026-12-03T16:30">From 16:30</time>
+          <div>
+            <h4>Snacks and drinks</h4>
+          </div>
+        </div>
+
+        <div class="entry break friday-social">
+          <time datetime="2026-12-04T16:30">From 16:30</time>
+          <div>
+            <h4>Snacks and drinks</h4>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="getting-there">
+      <h2>Getting There</h2>
+
+      <div class="venue">
+        <div>
+          <h3>Westmead Innovation Quarter</h3>
+          <p>
+            <strong>
+              MARCS Institute for Brain, Behaviour and Development
+            </strong><br>
+            Westmead Innovation Quarter, Level 4<br>
+            160 Hawkesbury Rd<br>
+            Westmead NSW 2145
+          </p>
+        </div>
+
+        <a
+          class="map-button"
+          href="https://maps.app.goo.gl/GT2fAXUZRjwgJ7ai9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open in Google Maps
+        </a>
+      </div>
+
+      <div class="travel">
+
+        <article>
+          <h3>By train</h3>
+          <p>
+            Take the train to <strong>Westmead Station</strong>. The Westmead
+            Innovation Quarter is approximately a five-minute walk north of
+            the station.
+          </p>
+          <p>
+            You can tap on and off using a credit or debit card, or an
+            Opal card.
+          </p>
+        </article>
+
+        <article>
+          <h3>By car, taxi or rideshare</h3>
+          <p>
+            Parking in the Westmead Innovation Quarter area is extremely
+            limited, so we recommend travelling by public transport, taxi or
+            rideshare where possible.
+          </p>
+          <p>
+            For drop-off or GPS, use
+            <strong>160 Hawkesbury Rd, Westmead</strong>.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="arrival">
+
+        <p class="arrival-note">
+          <strong>On arrival:</strong>
+          Enter the Westmead Innovation Quarter from Hawkesbury Road at the
+          entrance shown in the photo. Take the lift to Level 4. Registration
+          will be directly outside the Level 4 lifts.
+        </p>
+
+        <figure class="entrance-photo">
+          <a
+            href="location.jpeg"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open full-size entrance photo in a new tab"
+          >
+            <img
+              src="location.jpeg"
+              alt="Street view of Westmead Innovation Quarter with a red arrow indicating the Hawkesbury Road entrance"
+            >
+          </a>
+
+          <figcaption>
+            <strong>Westmead Innovation Quarter entrance</strong><br>
+            Click the image to enlarge
+          </figcaption>
+        </figure>
+
+      </div>
     </section>
 
     <section id="register">
-        <h2>Register</h2>
-        <p>The event is free to attend but capacity is limited. Complete this form to register your interest in attending and/or presenting at the workshop.</p>
-        <div class="placeholder"><p>
-        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdy-OegPINWiuzduyOIdYbaVVZOk6kR8ap78J2LgEH61HWTDA/viewform?embedded=true" width="100%" height="2000" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-        </p>
-        </div>
+      <h2>Register</h2>
+
+      <p>
+        The workshop is free to attend, but capacity is limited. Complete the
+        form below to register your interest in attending and/or presenting.
+      </p>
+
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSdy-OegPINWiuzduyOIdYbaVVZOk6kR8ap78J2LgEH61HWTDA/viewform?embedded=true"
+        title="ISN Workshop 2026 registration form"
+        loading="lazy"
+      >
+        Loading…
+      </iframe>
     </section>
 
-    <section class="acknowledgement">
-        <p>This event is made possible through funding from the MARCS Institute (Western Sydney University) and from the Macquarie Minds and Intelligences Initiative (Macquarie University).</p>
+    <section class="funding">
+      This event is made possible through funding from the MARCS Institute at
+      Western Sydney University and the Macquarie Minds and Intelligences
+      Initiative at Macquarie University.
     </section>
 
-    <footer>
-        <p>&copy; 2026 ISN Workshop</p>
-    </footer>
+  </main>
+
+  <footer>
+    &copy; 2026 ISN Workshop
+  </footer>
 
 </body>
 </html>
